@@ -1,0 +1,147 @@
+/* ═══════════════════════════════════════════════════════════════
+   DASHBOARD CSS — Chart containers, KPI grids, analytics
+═══════════════════════════════════════════════════════════════ */
+
+/* ─── KPI Grid ─── */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+/* ─── Chart Card ─── */
+.chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+.chart-card .chart-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex; align-items: center; justify-content: space-between;
+}
+.chart-card .chart-title { font-weight: 600; font-size: 0.9rem; }
+.chart-card .chart-body { padding: 20px; position: relative; }
+.chart-card canvas { max-height: 260px; }
+
+/* ─── Activity Feed ─── */
+.activity-feed { list-style: none; padding: 0; margin: 0; }
+.activity-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-icon {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    background: var(--bg-elevated);
+}
+.activity-text { font-size: 0.82rem; color: var(--text-secondary); }
+.activity-time { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+/* ─── SSE Live Dot ─── */
+.live-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: blink 1.4s infinite;
+    margin-right: 6px;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ─── Funnel Steps ─── */
+.funnel-step {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.funnel-step:last-child { border-bottom: none; }
+.funnel-label { width: 130px; font-size: 0.8rem; color: var(--text-secondary); flex-shrink: 0; }
+.funnel-bar-wrapper { flex: 1; }
+.funnel-count { width: 40px; text-align: right; font-weight: 600; font-size: 0.85rem; }
+
+/* ─── Dark Theme DataTable ─── */
+#DataTables_Table_0_wrapper,
+.dataTables_wrapper {
+    color: var(--text-primary);
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    background: var(--bg-elevated) !important;
+    border-radius: 6px !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 4px 10px !important;
+    margin: 0 2px !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: white !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: var(--primary) !important;
+    color: white !important;
+    border-color: var(--primary) !important;
+}
+
+/* ─── Placement Rate Ring ─── */
+.rate-ring {
+    position: relative;
+    width: 120px; height: 120px;
+    margin: 0 auto;
+}
+.rate-ring svg { transform: rotate(-90deg); }
+.rate-ring .rate-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+/* ─── Announcement Cards ─── */
+.announcement-card {
+    border-left: 4px solid var(--primary);
+    background: var(--bg-elevated);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+}
+.announcement-card.priority-urgent { border-left-color: var(--danger); }
+.announcement-card.priority-high   { border-left-color: var(--warning); }
+.announcement-card.priority-normal { border-left-color: var(--primary); }
+.announcement-card.priority-low    { border-left-color: var(--text-muted); }
+
+/* ─── Vacancy Progress Bar ─── */
+.vacancy-progress-wrapper { margin-bottom: 6px; }
+.vacancy-progress { height: 6px; background: var(--bg-elevated); border-radius: 100px; overflow: hidden; }
+.vacancy-progress-bar { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--success), var(--primary)); transition: width 0.6s ease; }
+.vacancy-progress-bar.danger { background: linear-gradient(90deg, var(--danger), var(--warning)); }
+
+/* ─── Application Status Timeline ─── */
+.status-timeline { position: relative; padding-left: 32px; }
+.status-timeline::before {
+    content: ''; position: absolute; left: 12px; top: 0; bottom: 0;
+    width: 2px; background: var(--border-color);
+}
+.timeline-item { position: relative; margin-bottom: 20px; }
+.timeline-dot {
+    position: absolute; left: -28px; top: 2px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--primary); border: 3px solid var(--bg-base);
+}
+.timeline-dot.completed { background: var(--success); }
+.timeline-dot.rejected  { background: var(--danger); }
+.timeline-content { font-size: 0.85rem; }
+.timeline-status { font-weight: 600; }
+.timeline-time { color: var(--text-muted); font-size: 0.75rem; }

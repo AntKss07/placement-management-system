@@ -1,0 +1,25 @@
+{
+    "name": "placement/portal",
+    "description": "Smart Placement Management System",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "phpmailer/phpmailer": "^6.9",
+        "tecnickcom/tcpdf": "^6.7",
+        "phpoffice/phpspreadsheet": "^3.1",
+        "smalot/pdfparser": "^2.10",
+        "intervention/image": "^2.7",
+        "endroid/qr-code": "^5.0"
+    },
+    "autoload": {
+        "classmap": [
+            "core/",
+            "models/",
+            "utils/",
+            "controllers/"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}
